@@ -1,0 +1,59 @@
+.dropdown-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  color: var(--color-gray-800);
+  background-color: var(--color-transparent);
+
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  white-space: nowrap;
+  cursor: pointer;
+
+  transition: 
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+/* Hover */
+.dropdown-menu-item:hover{
+  background-color: var(--color-gray-100);
+}
+
+/* Disabled */
+.dropdown-menu-item.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.dropdown-menu-item.disabled:hover {
+  background-color: var(--color-transparent);
+}
+
+/* Label */
+.dropdown-menu-item > span:nth-child(2){
+  flex: 1;
+}
+
+/* Icons */
+.dropdown-menu-item  .endIcon {
+  color: var(--color-gray-800);
+}
+
+.dropdown-menu-item > .activeIcon {
+  margin-left: 0.5rem;
+  color: var(--color-gray-700);
+}
+
+/* Danger Class List Item */
+.dropdown-menu-item-danger {
+  color: var(--color-red-400);
+  font-weight: 600;
+}
+
+.dropdown-menu-item-danger:hover {
+  background-color: var(--color-red-300);
+  color: var(--color-white);
+}
