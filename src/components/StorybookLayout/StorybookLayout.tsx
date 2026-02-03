@@ -3,6 +3,7 @@ import ButtonController from '../../controllers/ButtonController/ButtonControlle
 import Button from '../Button/Button';
 import Sidebar from '../Sidebar/Sidebar';
 import './StoryBookLayout.css';
+import DropdownController from '../../controllers/DropdownController/DropdownController';
 
 
 const StorybookLayout = () => {
@@ -23,7 +24,7 @@ const StorybookLayout = () => {
         {
             id: "dropdown",
             displayName: "Dropdown",
-            component: <div> I am a dropdown !</div>
+            component:  <DropdownController />
         }
     ]
 
