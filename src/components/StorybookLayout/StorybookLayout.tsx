@@ -5,6 +5,7 @@ import Sidebar from '../Sidebar/Sidebar';
 import './StoryBookLayout.css';
 import DropdownController from '../../controllers/DropdownController/DropdownController';
 import DropdownMenuItemController from '../../controllers/DrodownMenuItem/DropdownMenuItemController';
+import TableController from '../../controllers/TableController/TableController';
 
 
 const StorybookLayout = () => {
@@ -31,6 +32,11 @@ const StorybookLayout = () => {
             id : "dropdownMenuItem",
             displayName : "Dropdown Menu Item",
             component : <DropdownMenuItemController showControls={showControls}  />
+        },
+        {
+            id : "table",
+            displayName : "Table",
+            component : <TableController showControls={showControls} />
         }
     ]
 
