@@ -1,8 +1,30 @@
-import React, { useCallback } from "react";
+import React, { useCallback, useState } from "react";
 import type { TableProps } from "../../types/components/Table";
 import type { SampleTableData } from "./TableController";
+import type { ControllersProps } from "../../types/components/Controllers";
 
-const useControllers = (setComponentProps : React.Dispatch<React.SetStateAction<TableProps<SampleTableData>>>) => {
+const useControllers = ({ 
+  componentProps, 
+  setComponentProps 
+} : ControllersProps<TableProps<SampleTableData>>) => {
+
+
+  const [ draft , setDraft ] = useState<{
+    rows : string,
+    columns : string
+  }>({
+    rows : JSON.stringify(componentProps.rows, null, 2),
+    columns : JSON.stringify(componentProps.columns, null, 2)
+  });
+
+  const [ jsonError, setJsonError ] = useState<{
+    rows : string,
+    columns : string
+  }>({
+    rows : '',
+    columns : ''
+  })
+
 
 
   const handleInputChange = useCallback(
@@ -29,20 +51,49 @@ const useControllers = (setComponentProps : React.Dispatch<React.SetStateAction<
     [setComponentProps],
   );
 
-  const handleTextArea = useCallback((e: React.ChangeEvent<HTMLTextAreaElement, HTMLTextAreaElement>) => {
+  const handleTextArea = useCallback( async (e: React.ChangeEvent<HTMLTextAreaElement, HTMLTextAreaElement>) => {
       
-    const name = e.target.name;
-    const value = e.target.value;
+      const name  = e.target.name;
+      const value = e.target.value;
+    
+      try {
+
+      const parsedData = JSON.parse(value);
 
       setComponentProps((prev) => ({
         ...prev,
-        [name]: JSON.parse(value),
-      }));
+        [name] : parsedData
+      }))
+
+      setJsonError((prev) => ({
+        ...prev,
+        [name] : ''
+      }))
+
+    }
+    catch(e){
+
+      console.log(e);
+      setJsonError((prev) => ({
+        ...prev,
+        [name] : "Invalid JSON"
+      }))
+
+    }
+
+      setDraft((prev) => ({
+        ...prev,
+        [name] : value
+      }))
+
     },
-    [setComponentProps],
+    [setDraft, setJsonError, setComponentProps]
   );
 
   return {
+    draft,
+    jsonError,
+    setComponentProps,
     handleInputChange,
     handleTextArea
   };

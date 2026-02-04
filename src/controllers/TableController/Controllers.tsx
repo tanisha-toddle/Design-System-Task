@@ -9,7 +9,7 @@ const Controllers: React.FC<ControllersProps<TableProps<SampleTableData>>> = ({
   setComponentProps,
 }) => {
 
-  const { handleInputChange, handleTextArea } = useControllers(setComponentProps);
+  const { handleInputChange, handleTextArea, draft , jsonError} = useControllers({componentProps, setComponentProps});
 
   return (
     <div className="controller-container">
@@ -68,9 +68,10 @@ const Controllers: React.FC<ControllersProps<TableProps<SampleTableData>>> = ({
           id="columns"
           rows={10}
           onChange={handleTextArea}
-        >
-          {JSON.stringify(componentProps.columns, null, 4)}
-        </textarea>
+          value={draft.columns}
+        />
+
+        <span className="error-text">{jsonError.columns}</span>
 
       </div>
 
@@ -83,10 +84,10 @@ const Controllers: React.FC<ControllersProps<TableProps<SampleTableData>>> = ({
           id="rows" 
           rows={10} 
           onChange={handleTextArea}
-        >
-          {JSON.stringify(componentProps.rows, null, 2)}
-        </textarea>
-
+          value={draft.rows}
+        />
+    
+        <span className="error-text">{jsonError.rows}</span>
       </div>
     </div>
   );

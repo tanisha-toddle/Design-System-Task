@@ -104,3 +104,8 @@
   background-color: #896051;
   color: #ffffff;
 }
+
+
+.error-text{
+    color: var(--color-red-400);
+}
