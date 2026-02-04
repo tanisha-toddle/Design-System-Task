@@ -6,10 +6,10 @@ const TableInner = <T,>(
   {
     rows,
     columns,
-    rowClassName,
-    caption,
-    showSerialNumber,
-    className,
+    rowClassName = '',
+    caption = '',
+    showSerialNumber = false,
+    className = '',
     ...tableProps
   }: TableProps<T>,
   ref: React.ForwardedRef<HTMLTableElement>,
