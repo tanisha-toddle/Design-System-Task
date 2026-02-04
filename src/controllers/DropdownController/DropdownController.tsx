@@ -3,8 +3,9 @@ import Dropdown from "../../components/Dropdown/Dropdown";
 import "./DropdownController.css";
 import { dropdownMenuItems } from "./DropdownMenuItemsConfig";
 import DropdownMenuItem from "../../components/DropdownMenuItem/DropdownMenuItem";
+import type { ControllerProps } from "../../types/components/Controllers";
 
-const DropdownController = () => {
+const DropdownController : React.FC<ControllerProps> = ({ showControls }) => {
 
   const [openDropdown, setOpenDropdown] = useState(false);
   const [selectedItem, setSelectedItem] = useState<string>('');
@@ -26,6 +27,7 @@ const DropdownController = () => {
   return (
     <div>
       {selectedItem}
+      {showControls}
      
       <Dropdown
 
@@ -34,7 +36,9 @@ const DropdownController = () => {
         handleCloseDropdown={() => setOpenDropdown(false)}
         trigger={<button className="dropdown-trigger-button">Dropdown Menu </button>}
 
-        children={
+       
+      >
+         
           <ul className="dropdown-menu">
             
             {list.map((item) => (
@@ -46,8 +50,8 @@ const DropdownController = () => {
             ))}
 
           </ul>
-        }
-      />
+      
+      </Dropdown>
     </div>
   );
 };
