@@ -8,8 +8,8 @@ const DropdownMenuItem = React.forwardRef<HTMLLIElement, DropdownMenuItemType>((
     label, 
     startIcon, 
     endIcon, 
-    isActive, 
-    isDisabled,
+    isActive = false, 
+    isDisabled = false,
     // subMenu,
     className,
     onClick,
@@ -30,7 +30,7 @@ const DropdownMenuItem = React.forwardRef<HTMLLIElement, DropdownMenuItemType>((
       {...props}
     >
       {startIcon && <span>{startIcon}</span>}
-      <span>{label}</span>
+      <span className='dropdown-menu-item-label'>{label}</span>
       {endIcon && <span className='endIcon'>{endIcon}</span>}
       {isActive && <span className='activeIcon'>✔</span>}
     </li>

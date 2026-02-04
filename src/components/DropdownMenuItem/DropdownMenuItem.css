@@ -33,7 +33,7 @@
 }
 
 /* Label */
-.dropdown-menu-item > span:nth-child(2){
+.dropdown-menu-item > .dropdown-menu-item-label{
   flex: 1;
 }
 
