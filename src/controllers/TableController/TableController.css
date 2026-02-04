@@ -1,0 +1,106 @@
+.table-controller-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    justify-items: center;
+    min-height: 50vh;
+    overflow: scroll;
+}
+
+.table-component-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Controller container */
+.controller-container {
+    width: 100%;
+    padding: 1rem;
+    border: 1px solid var(--color-gray-200);
+    border-radius: 0.5rem;
+    background-color: var(--color-white);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+
+.controller-heading {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--color-black);
+}
+
+
+
+.controller-input-container{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+
+.controller-input-container label,
+.controller-checkbox-container label,
+.controller-textarea label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-gray-700);
+    white-space: nowrap;
+    min-width: 60px;
+    cursor: inherit;
+}
+
+/* Text input & select */
+.controller-input-container input[type="text"],
+.controller-textarea textarea {
+    flex: 1;
+    padding: 6px 8px;
+    font-size: 0.875rem;
+    border: 1px solid var(--color-gray-300);
+    border-radius: 4px;
+    outline: none;
+}
+
+.controller-input-container input[type="text"]:focus,
+.controller-textarea textarea:focus {
+    border-color: var(--color-gray-800);
+}
+
+.controller-checkbox-container {
+    display: flex;
+    gap: 1rem;
+    cursor: pointer;
+    align-items: center;
+}
+
+.controller-textarea {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+
+
+/* Dark Theme */
+
+.table-head .dark {
+    background-color: #4f3b34;
+}
+
+.dark {
+  background-color: #60453c; /* dark cocoa */
+  color: #f5eee9;
+}
+
+.dark a {
+    all: unset;
+}
+
+.table-body .dark:hover {
+  background-color: #896051;
+  color: #ffffff;
+}
