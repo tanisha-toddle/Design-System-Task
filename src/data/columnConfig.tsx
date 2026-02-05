@@ -15,7 +15,9 @@ export const sampleColumnConfig : ColumnType<SampleTableData>[] = [
     {
         key : "name",
         columnName : "Student Name",
-        fieldType : "readonly"
+        fieldType : "editableText",
+        textType : "text",
+        onEdit : (updatedValue, rowIndex = 0, colIndex = 0) => console.log(`Value at row ${rowIndex + 1} and column ${colIndex + 1} was updated to : ${updatedValue}`)
     },
     {
         key : "age",

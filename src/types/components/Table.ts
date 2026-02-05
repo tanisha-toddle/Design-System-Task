@@ -6,14 +6,19 @@ export type BaseColumn<T> = {
     thElementProps?: React.ThHTMLAttributes<HTMLTableCellElement> 
 } 
 
+export type UniqueIdType = {
+    id : string | number;
+}
+
 // Discriminated Union
-export type ColumnType<T> = 
+export type ColumnType<T extends UniqueIdType> = 
     | ( BaseColumn<T> & { 
         fieldType : 'readonly';
     })
     | ( BaseColumn<T> & {
         fieldType : 'editableText';
         textType: 'text' | 'email' | 'number';
+        onEdit : (updatedValue : string | number , rowIndex?: number, colIndex?: number) => void;
     })
     | (BaseColumn<T> & {
         fieldType : 'dropdown';
@@ -23,7 +28,7 @@ export type ColumnType<T> =
         }[];
     });
 
-export interface TableProps<T> extends React.TableHTMLAttributes<HTMLTableElement> {
+export interface TableProps<T extends UniqueIdType> extends React.TableHTMLAttributes<HTMLTableElement> {
     rows : T[];
     columns : ColumnType<T>[];
     rowClassName?: string;
@@ -31,7 +36,7 @@ export interface TableProps<T> extends React.TableHTMLAttributes<HTMLTableElemen
     showSerialNumber?: boolean;
 }
 
-export type TableComponent = <T>(
+export type TableComponent = <T extends UniqueIdType>(
   props: TableProps<T> & React.RefAttributes<HTMLTableElement>,
 ) => React.JSX.Element;
 

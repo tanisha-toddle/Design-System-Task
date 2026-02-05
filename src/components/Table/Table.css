@@ -42,3 +42,8 @@
     padding: 1rem;
     vertical-align: middle;
 }
+
+/* Different Field Types */
+.table-editable-text-field {
+  all: inherit;
+}
