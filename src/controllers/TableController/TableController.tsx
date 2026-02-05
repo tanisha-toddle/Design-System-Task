@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import type { ControllerProps } from '../../types/components/Controllers'
 import Table from '../../components/Table/Table'
 import Controllers from './Controllers'
-import { sampleColumnConfig } from '../../data/columnConfig'
+import { fieldsToSearchConfig, sampleColumnConfig } from '../../data/columnConfig'
 import data from '../../data/rowsData.json'
 import './TableController.css'
 import type { TableProps } from '../../types/components/Table'
@@ -26,7 +26,9 @@ const TableController : React.FC<ControllerProps> = ({ showControls }) => {
         columns : sampleColumnConfig,
         caption : "Student Data",
         rowClassName: "",
-        showSerialNumber: true 
+        showSerialNumber: true,
+        enableSearch: true,
+        fieldsToSearch: fieldsToSearchConfig
     })
   return (
     
@@ -39,7 +41,6 @@ const TableController : React.FC<ControllerProps> = ({ showControls }) => {
                     ...componentProps
                 }
             />
-
         </div>
 
         {

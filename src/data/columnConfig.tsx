@@ -83,3 +83,9 @@ export const sampleColumnConfig : ColumnType<SampleTableData>[] = [
         onEdit : (updatedValue, rowIndex = 0, colIndex = 0) => console.log(`Value at row ${rowIndex + 1} and column ${colIndex + 1} was updated to : ${updatedValue}`)
     }
 ]
+
+export const fieldsToSearchConfig : (keyof SampleTableData)[] = [
+    "name",
+    "email",
+    "age"
+] 

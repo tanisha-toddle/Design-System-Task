@@ -25,7 +25,6 @@ const EditableTextField : React.FC<EditableTextFieldProps> = ({
   return (
         <input 
             className='table-editable-text-field'
-            style={{ all : "inherit"}}
             type={textType}
             value={value}
             onChange={handleInputChange}

@@ -2,15 +2,15 @@
     display: flex;
     flex-direction: column;
     gap: 20px;
-    justify-items: center;
     min-height: 50vh;
-    overflow: scroll;
+    width: 100%;
+    overflow: hidden;
 }
 
 .table-component-wrapper {
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    width: 100%;
+    flex: 1;
+
 }
 
 /* Controller container */
@@ -54,7 +54,7 @@
     cursor: inherit;
 }
 
-/* Text input & select */
+/* Text input &  textarea & checkbox */
 .controller-input-container input[type="text"],
 .controller-textarea textarea {
     flex: 1;

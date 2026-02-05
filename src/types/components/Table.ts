@@ -34,12 +34,18 @@ export type ColumnType<T extends UniqueIdType> =
         onEdit : (updatedValue : string | number , rowIndex?: number, colIndex?: number) => void;
     });
 
+export type TableRowsWithSearchString<T> = T & {
+  _searchString : string
+}
+
 export interface TableProps<T extends UniqueIdType> extends React.TableHTMLAttributes<HTMLTableElement> {
     rows : T[];
     columns : ColumnType<T>[];
     rowClassName?: string;
     caption?: string;
     showSerialNumber?: boolean;
+    enableSearch?: boolean;
+    fieldsToSearch?: (keyof T)[];
 }
 
 export type TableComponent = <T extends UniqueIdType>(
