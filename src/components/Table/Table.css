@@ -1,0 +1,44 @@
+/* Table */
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    white-space: nowrap;
+    background-color: var(--color-white);
+    color: var(--color-gray-800);
+}
+
+
+/* Table Caption */
+.table-caption {
+    padding: 1rem 1rem;
+    color: var(--color-gray-600);
+    font-size: 14px;
+}
+
+/* Table Head */
+.table-head {
+  background-color: var(--color-gray-200);
+}
+
+.table-head .table-row th {
+    padding: 1rem 12px;
+}
+
+/* Table Body */
+
+.table-body .table-row {
+  border-bottom: 1px solid var(--color-gray-100);
+}
+
+.table-body .table-row:hover {
+  background-color: var(--color-gray-150);
+  cursor: pointer;
+}
+
+
+.table-cell {
+    padding: 1rem;
+    vertical-align: middle;
+}

@@ -9,6 +9,8 @@
 /* Main Section */
 .storybook-main-section {
     flex: 1;
+    display: flex;
+    flex-direction: column;
 }
 
 .storybook-controls-button-container {
@@ -22,4 +24,5 @@
 .storybook-component-preview {
     padding: 2rem;
     overflow-y: auto;
+    flex: 1;
 }
