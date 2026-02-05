@@ -24,6 +24,11 @@ const TableInner = <T,>(
       <caption className="table-caption">{caption}</caption>
 
       <colgroup>
+        {
+          showSerialNumber && 
+          <col 
+          />
+        }
         {columns.map((item) => (
           <col
             key={item.key as string}
