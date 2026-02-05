@@ -25,8 +25,8 @@ const TableController : React.FC<ControllerProps> = ({ showControls }) => {
         rows : data,
         columns : sampleColumnConfig,
         caption : "Student Data",
-        rowClassName: "dark",
-        showSerialNumber: true
+        rowClassName: "",
+        showSerialNumber: true 
     })
   return (
     

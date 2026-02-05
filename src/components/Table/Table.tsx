@@ -80,14 +80,11 @@ const TableInner = <T extends UniqueIdType>(
 
             {columns.map((col, colIndex) => (
 
-              <td key={`${col.key as string}${index}`} className="table-cell">
-
-                {col?.renderCell ? (
-
-                  <>{col.renderCell(rowItem[col.key], rowItem, index)}</>
-
-                ) : (
+              <td key={`${col.key as string}${index}`} className="table-cell">         
+       
                   <>
+                    {col.fieldType === 'custom' && (<>{col.renderCell(rowItem[col.key], rowItem, index)}</>)}
+
                     {col.fieldType === "readonly" && ( <>{String(rowItem[col.key])}</>)}
 
                     {col.fieldType === "editableText" && (
@@ -108,9 +105,16 @@ const TableInner = <T extends UniqueIdType>(
                       />
                     )}
 
-                    {col.fieldType === "dropdown" && <DropdownField />}
+                    {col.fieldType === "dropdown" && <DropdownField 
+                      selectedValue={String(rowItem[col.key])}
+                      options={col.dropdownOptions}
+                      onChangeHandler={(e) => { 
+                        handleInputChange(rowItem.id, col.key as string, e.target.value);
+                        col.onEdit(e.target.value, index, colIndex);
+                      }}
+                    />}
                   </>
-                )}
+                
               </td>
             ))}
           </tr>

@@ -47,3 +47,7 @@
 .table-editable-text-field {
   all: inherit;
 }
+
+.table-dropdown-field {
+  all:inherit;
+}

@@ -1,6 +1,36 @@
 import type { ColumnType } from "../types/components/Table";
 import type { SampleTableData } from "../controllers/TableController/TableController";
 
+const subjectDropdownOptions = [
+  { id: "maths", displayName: "Mathematics" },
+  { id: "physics", displayName: "Physics" },
+  { id: "chemistry", displayName: "Chemistry" },
+  { id: "biology", displayName: "Biology" },
+  { id: "english", displayName: "English" },
+  { id: "history", displayName: "History" },
+  { id: "geography", displayName: "Geography" },
+  { id: "computer_science", displayName: "Computer Science" },
+];
+
+
+const gradeDropdownOptions = [
+  { id: "A_PLUS", displayName: "A+" },
+  { id: "A", displayName: "A" },
+  { id: "A_MINUS", displayName: "A-" },
+
+  { id: "B_PLUS", displayName: "B+" },
+  { id: "B", displayName: "B" },
+  { id: "B_MINUS", displayName: "B-" },
+
+  { id: "C_PLUS", displayName: "C+" },
+  { id: "C", displayName: "C" },
+  { id: "C_MINUS", displayName: "C-" },
+
+  { id: "D", displayName: "D" },
+  { id: "F", displayName: "F" },
+];
+
+
 export const sampleColumnConfig : ColumnType<SampleTableData>[] = [
     {
         key : "id",
@@ -22,17 +52,16 @@ export const sampleColumnConfig : ColumnType<SampleTableData>[] = [
     {
         key : "age",
         columnName : "Age",
-        fieldType : "readonly",
-        thElementProps : {
-            onClick: () => console.log("hellooo")
-        }
+        fieldType : "editableText",
+        textType : "number",
+        onEdit : (updatedValue, rowIndex = 0, colIndex = 0) => console.log(`Value at row ${rowIndex + 1} and column ${colIndex + 1} was updated to : ${updatedValue}`)
     },
     {
         key : "email",
         columnName : "Email",
         renderCell: (value) => <a href={`mailto:${value}`}>{value}</a>,
         entireColumnClassName: "email-field",
-        fieldType : "readonly"
+        fieldType : "custom"
     },
     {
         key : "contact",
@@ -42,11 +71,15 @@ export const sampleColumnConfig : ColumnType<SampleTableData>[] = [
     {
         key : "subject",
         columnName : "Subject",
-        fieldType : "readonly"
+        fieldType : "dropdown",
+        dropdownOptions : subjectDropdownOptions,
+        onEdit : (updatedValue, rowIndex = 0, colIndex = 0) => console.log(`Value at row ${rowIndex + 1} and column ${colIndex + 1} was updated to : ${updatedValue}`)
     },
     {
         key : "grade",
         columnName : "Grade",
-        fieldType : "readonly"
-    },
+        fieldType : "dropdown",
+        dropdownOptions: gradeDropdownOptions,
+        onEdit : (updatedValue, rowIndex = 0, colIndex = 0) => console.log(`Value at row ${rowIndex + 1} and column ${colIndex + 1} was updated to : ${updatedValue}`)
+    }
 ]

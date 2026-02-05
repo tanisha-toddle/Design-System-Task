@@ -1,7 +1,6 @@
 export type BaseColumn<T> = {
     key: keyof T;
     columnName : string;
-    renderCell?: ( value : T[keyof T], row : T , rowIndex : number) => React.ReactNode;
     entireColumnClassName?: string;
     thElementProps?: React.ThHTMLAttributes<HTMLTableCellElement> 
 } 
@@ -10,8 +9,17 @@ export type UniqueIdType = {
     id : string | number;
 }
 
+export type DropdownItem = {
+  id : string,
+  displayName : string
+}
+
 // Discriminated Union
 export type ColumnType<T extends UniqueIdType> = 
+    | ( BaseColumn<T> & {
+        fieldType : 'custom',
+        renderCell: ( value : T[keyof T], row : T , rowIndex : number) => React.ReactNode;
+    })
     | ( BaseColumn<T> & { 
         fieldType : 'readonly';
     })
@@ -22,10 +30,8 @@ export type ColumnType<T extends UniqueIdType> =
     })
     | (BaseColumn<T> & {
         fieldType : 'dropdown';
-        dropdownOptions : {
-            id : string;
-            displayName : string;
-        }[];
+        dropdownOptions : DropdownItem[];
+        onEdit : (updatedValue : string | number , rowIndex?: number, colIndex?: number) => void;
     });
 
 export interface TableProps<T extends UniqueIdType> extends React.TableHTMLAttributes<HTMLTableElement> {
@@ -40,5 +46,3 @@ export type TableComponent = <T extends UniqueIdType>(
   props: TableProps<T> & React.RefAttributes<HTMLTableElement>,
 ) => React.JSX.Element;
 
-
-// for implementing dropdown change it to id and displayname
