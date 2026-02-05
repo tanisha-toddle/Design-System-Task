@@ -1,52 +1,52 @@
 [
   {
-    "id" : 1,
+    "id": 1,
     "roll_no": "BAI1",
     "name": "Alice Johnson",
     "age": 21,
     "email": "alice.johnson@example.com",
     "contact": "+1-555-123-4567",
-    "subject": "Mathematics",
+    "subject": "maths",
     "grade": "A"
   },
   {
-    "id" : 2,
+    "id": 2,
     "roll_no": "BAI2",
     "name": "Brian Smith",
     "age": 22,
     "email": "brian.smith@example.com",
     "contact": "+1-555-234-5678",
-    "subject": "Physics",
+    "subject": "physics",
     "grade": "B+"
   },
   {
-    "id" : 3,
+    "id": 3,
     "roll_no": "BAI3",
     "name": "Catherine Lee",
     "age": 20,
     "email": "catherine.lee@example.com",
     "contact": "+1-555-345-6789",
-    "subject": "Chemistry",
+    "subject": "chemistry",
     "grade": "A-"
   },
   {
-    "id" : 4,
+    "id": 4,
     "roll_no": "BAI4",
     "name": "Daniel Brown",
     "age": 23,
     "email": "daniel.brown@example.com",
     "contact": "+1-555-456-7890",
-    "subject": "Computer Science",
+    "subject": "computer_science",
     "grade": "A+"
   },
   {
-    "id" : 5,
+    "id": 5,
     "roll_no": "BAI5",
     "name": "Emily Davis",
     "age": 21,
     "email": "emily.davis@example.com",
     "contact": "+1-555-567-8901",
-    "subject": "Biology",
+    "subject": "biology",
     "grade": "B"
   }
 ]

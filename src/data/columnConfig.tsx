@@ -14,17 +14,17 @@ const subjectDropdownOptions = [
 
 
 const gradeDropdownOptions = [
-  { id: "A_PLUS", displayName: "A+" },
+  { id: "A+", displayName: "A+" },
   { id: "A", displayName: "A" },
-  { id: "A_MINUS", displayName: "A-" },
+  { id: "A-", displayName: "A-" },
 
-  { id: "B_PLUS", displayName: "B+" },
+  { id: "B+", displayName: "B+" },
   { id: "B", displayName: "B" },
-  { id: "B_MINUS", displayName: "B-" },
+  { id: "B-", displayName: "B-" },
 
-  { id: "C_PLUS", displayName: "C+" },
+  { id: "C+", displayName: "C+" },
   { id: "C", displayName: "C" },
-  { id: "C_MINUS", displayName: "C-" },
+  { id: "C-", displayName: "C-" },
 
   { id: "D", displayName: "D" },
   { id: "F", displayName: "F" },
