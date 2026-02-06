@@ -187,9 +187,11 @@ const TableInner = <T extends UniqueIdType>(
                           textType={col.textType}
                           onEdit={() =>
                             col.onEdit(
+                              col.key,
                               String(rowItem[col.key]),
+                              rowItem,
                               index,
-                              colIndex,
+                              colIndex
                             )
                           }
                           handleInputChange={(
@@ -214,7 +216,7 @@ const TableInner = <T extends UniqueIdType>(
                               col.key as string,
                               e.target.value,
                             );
-                            col.onEdit(e.target.value, index, colIndex);
+                            col.onEdit(col.key, e.target.value,rowItem, index,  colIndex);
                           }}
                         />
                       )}

@@ -39,12 +39,12 @@ export type ColumnType<T extends UniqueIdType> =
     | ( BaseColumn<T> & {
         fieldType : 'editableText';
         textType: 'text' | 'email' | 'number';
-        onEdit : (updatedValue : string | number , rowIndex?: number, colIndex?: number) => void;
+        onEdit : (colKey : keyof T, updatedValue : string | number , row : T, rowIndex?: number, colIndex?: number) => void;
     })
     | (BaseColumn<T> & {
         fieldType : 'dropdown';
         dropdownOptions : DropdownItem[];
-        onEdit : (updatedValue : string | number , rowIndex?: number, colIndex?: number) => void;
+        onEdit : (colKey : keyof T, updatedValue : string | number , row : T, rowIndex?: number, colIndex?: number) => void;
     });
 
 

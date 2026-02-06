@@ -47,14 +47,14 @@ export const sampleColumnConfig : ColumnType<SampleTableData>[] = [
         columnName : "Student Name",
         fieldType : "editableText",
         textType : "text",
-        onEdit : (updatedValue, rowIndex = 0, colIndex = 0) => console.log(`Value at row ${rowIndex + 1} and column ${colIndex + 1} was updated to : ${updatedValue}`)
+        onEdit : (colKey, updatedValue, row, rowIndex, colIndex) =>  console.log(`Cell updated → Row ${rowIndex ?? ''}, Column ${colIndex ?? ""} (${String(colKey)}) = ${updatedValue} `)
     },
     {
         key : "age",
         columnName : "Age",
         fieldType : "editableText",
         textType : "number",
-        onEdit : (updatedValue, rowIndex = 0, colIndex = 0) => console.log(`Value at row ${rowIndex + 1} and column ${colIndex + 1} was updated to : ${updatedValue}`)
+        onEdit : (colKey, updatedValue, row, rowIndex, colIndex) =>  console.log(`Cell updated → Row ${rowIndex ?? ''}, Column ${colIndex ?? ""} (${String(colKey)}) = ${updatedValue} `)
     },
     {
         key : "email",
@@ -73,14 +73,14 @@ export const sampleColumnConfig : ColumnType<SampleTableData>[] = [
         columnName : "Subject",
         fieldType : "dropdown",
         dropdownOptions : subjectDropdownOptions,
-        onEdit : (updatedValue, rowIndex = 0, colIndex = 0) => console.log(`Value at row ${rowIndex + 1} and column ${colIndex + 1} was updated to : ${updatedValue}`)
+        onEdit : (colKey, updatedValue, row, rowIndex, colIndex) =>  console.log(`Cell updated → Row ${rowIndex ?? ''}, Column ${colIndex ?? ""} (${String(colKey)}) = ${updatedValue}`)
     },
     {
         key : "grade",
         columnName : "Grade",
         fieldType : "dropdown",
         dropdownOptions: gradeDropdownOptions,
-        onEdit : (updatedValue, rowIndex = 0, colIndex = 0) => console.log(`Value at row ${rowIndex + 1} and column ${colIndex + 1} was updated to : ${updatedValue}`)
+        onEdit : (colKey, updatedValue, row, rowIndex, colIndex) =>  console.log(`Cell updated → Row ${rowIndex ?? ''}, Column ${colIndex ?? ""} (${String(colKey)}) = ${updatedValue}`)
     }
 ]
 
