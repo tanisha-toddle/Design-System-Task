@@ -1,15 +1,17 @@
 import React, { useCallback, useState } from "react";
-import type {
-  TableComponent,
-  TableProps,
-  TableRowsWithSearchString,
-  UniqueIdType,
+import {
+  type SortStateType,
+  type TableComponent,
+  type TableProps,
+  type TableRowsWithSearchString,
+  type UniqueIdType,
 } from "../../types/components/Table";
 import "./Table.css";
 import EditableTextField from "./components/EditableTextField";
 import DropdownField from "./components/DropdownField";
 import { searchStringBuilder, searchStringBuilderForObject } from "../../utils/searchStringBuilder";
 import SearchBar from "./components/SearchBar";
+import { stableSortJSONData } from "../../utils/sortRows";
 
 const TableInner = <T extends UniqueIdType>(
   {
@@ -21,6 +23,10 @@ const TableInner = <T extends UniqueIdType>(
     className = "",
     enableSearch = false,
     fieldsToSearch = [],
+    defaultSortOrder = {
+      columnKey : "id",
+      sortOrder : "asc"
+    },
     ...tableProps
   }: TableProps<T>,
   ref: React.ForwardedRef<HTMLTableElement>,
@@ -48,6 +54,39 @@ const TableInner = <T extends UniqueIdType>(
     },
     [setRows, setSearchData, fieldsToSearch],
   );
+
+
+  // Sorting Logic 
+  const [sortState, setSortState] = useState<SortStateType<T>>(defaultSortOrder);
+
+  const handleSort = useCallback((
+    colKey : keyof T,
+  ) => {
+
+    if(sortState?.columnKey === colKey && sortState?.sortOrder === "asc"){
+
+        setRows(stableSortJSONData(colKey, rows, "desc"));
+        setSortState({
+          columnKey : colKey,
+          sortOrder : "desc"
+        })
+    } 
+    else if (sortState?.columnKey === colKey && sortState?.sortOrder === "desc") {
+
+      setRows(stableSortJSONData(defaultSortOrder.columnKey, rows, defaultSortOrder.sortOrder))
+      setSortState(defaultSortOrder);
+    } 
+    else {
+
+      setRows(stableSortJSONData(colKey, rows, "asc"));
+      setSortState({
+          columnKey : colKey,
+          sortOrder : "asc"
+        })
+
+    }
+
+  },[rows, setRows, setSortState, sortState, defaultSortOrder]); 
 
   return (
     <>
@@ -79,13 +118,32 @@ const TableInner = <T extends UniqueIdType>(
           <thead className="table-head">
 
             <tr className={` table-row ${rowClassName}`}>
-              {showSerialNumber && <th key={"serial-number"}>#</th>}
-
-              {columns.map(({ key, columnName, thElementProps }) => (
-                <th key={key as string} {...thElementProps}>
-                  {columnName}
+              {showSerialNumber && 
+                <th key={"serial-number"}>
+                  #
                 </th>
-              ))}
+              }
+
+              {columns.map(({ key, columnName, thElementProps, enableSorting = true }) => {
+                
+                const {onClick , ...restthElementProps} = thElementProps ?? {};
+
+                return (
+                <th 
+                  key={key as string} 
+                  {...restthElementProps} 
+                  onClick={(e) => { onClick?.(e); if(enableSorting) handleSort(key);}}
+                >
+                  {columnName}
+                  {
+                    enableSorting && sortState.columnKey === key && 
+                    (
+                      sortState.sortOrder === "asc" && <div>Up</div> || 
+                      sortState.sortOrder === "desc" && <div>Down</div>
+                    )
+                  }
+                </th>
+              )})}
             </tr>
 
           </thead>
@@ -94,11 +152,13 @@ const TableInner = <T extends UniqueIdType>(
           <tbody className="table-body">
             
             {rows.length === 0 && (
-              <div className="table-no-data"> No Such Rows Found !</div>
+              <tr>
+                <td className="table-no-data" colSpan={showSerialNumber ? columns.length + 1 : columns.length}> No Such Rows Found !</td>
+              </tr>
             )}
 
             {rows.map((rowItem, index) => (
-              <tr key={index} className={`table-row ${rowClassName}`}>
+              <tr key={rowItem.id} className={`table-row ${rowClassName}`}>
                 {showSerialNumber && (
                   <td className="table-cell">{index + 1}</td>
                 )}
@@ -109,9 +169,9 @@ const TableInner = <T extends UniqueIdType>(
                     className="table-cell"
                   >
                     <>
-                      {col.fieldType === "custom" && (
-                        <>{col.renderCell(rowItem[col.key], rowItem, index)}</>
-                      )}
+                      {/* {col.fieldType === "custom" && (
+                        <>{col?.renderCell(rowItem[col.key], rowItem, index)}</>
+                      )} */}
 
                       {col.fieldType === "readonly" && (
                         <>{String(rowItem[col.key])}</>

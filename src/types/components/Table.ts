@@ -2,7 +2,9 @@ export type BaseColumn<T> = {
     key: keyof T;
     columnName : string;
     entireColumnClassName?: string;
-    thElementProps?: React.ThHTMLAttributes<HTMLTableCellElement> 
+    thElementProps?: React.ThHTMLAttributes<HTMLTableCellElement>;
+    enableSorting?: boolean;
+    sortComparator?: SortComparator<T>;
 } 
 
 export type UniqueIdType = {
@@ -13,6 +15,17 @@ export type DropdownItem = {
   id : string,
   displayName : string
 }
+
+export type SortStateType<T> = {
+    columnKey : keyof T;
+    sortOrder : 'asc' | 'desc';
+};
+
+export type SortComparator<T> = (
+  a: T,
+  b: T,
+  direction: "asc" | "desc"
+) => number;
 
 // Discriminated Union
 export type ColumnType<T extends UniqueIdType> = 
@@ -34,6 +47,8 @@ export type ColumnType<T extends UniqueIdType> =
         onEdit : (updatedValue : string | number , rowIndex?: number, colIndex?: number) => void;
     });
 
+
+
 export type TableRowsWithSearchString<T> = T & {
   _searchString : string
 }
@@ -46,6 +61,7 @@ export interface TableProps<T extends UniqueIdType> extends React.TableHTMLAttri
     showSerialNumber?: boolean;
     enableSearch?: boolean;
     fieldsToSearch?: (keyof T)[];
+    defaultSortOrder?: SortStateType<T>
 }
 
 export type TableComponent = <T extends UniqueIdType>(

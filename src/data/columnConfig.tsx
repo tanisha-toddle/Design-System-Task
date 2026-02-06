@@ -87,5 +87,6 @@ export const sampleColumnConfig : ColumnType<SampleTableData>[] = [
 export const fieldsToSearchConfig : (keyof SampleTableData)[] = [
     "name",
     "email",
-    "age"
+    "age",
+    "subject"
 ] 
