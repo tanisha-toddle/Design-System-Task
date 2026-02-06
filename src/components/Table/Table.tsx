@@ -90,13 +90,17 @@ const TableInner = <T extends UniqueIdType>(
 
   return (
     <>
-      {enableSearch && (
-        <SearchBar
-          initialRowsData={searchData}
-          setRows={setRows}
-        />
-      )}
-
+    <div className="table-toolbar">
+        {enableSearch && (
+          <SearchBar
+            initialRowsData={searchData}
+            setRows={setRows}
+          />
+        )}
+        <div className="table-total-rows-text">
+          {rows.length} Rows
+        </div>
+      </div>
       <div className="table-wrapper">
 
         <table ref={ref} className={`${className} table`} {...tableProps}>
