@@ -109,3 +109,7 @@
 .error-text{
     color: var(--color-red-400);
 }
+
+.table {
+    text-align: center;
+}
