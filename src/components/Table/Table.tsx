@@ -183,7 +183,7 @@ const TableInner = <T extends UniqueIdType>(
                       )} */}
 
                       {col.fieldType === "readonly" && (
-                        <>{String(rowItem[col.key])}</>
+                        <div className="table-readonly-field">{String(rowItem[col.key])}</div>
                       )}
 
                       {col.fieldType === "editableText" && (
