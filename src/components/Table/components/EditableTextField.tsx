@@ -23,13 +23,16 @@ const EditableTextField : React.FC<EditableTextFieldProps> = ({
     },[onEdit]);
 
   return (
-        <input 
-            className='table-editable-text-field'
-            type={textType}
-            value={value}
-            onChange={handleInputChange}
-            onKeyDown={handleKeyDown}
-        />
+        <div className='table-editable-text-wrapper'>
+            <input 
+                className='table-editable-text-field'
+                type={textType}
+                value={value}
+                onChange={handleInputChange}
+                onKeyDown={handleKeyDown}
+                name='editable-input-field'
+            />
+        </div>
   )
 }
 

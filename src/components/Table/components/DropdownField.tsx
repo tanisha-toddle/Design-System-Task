@@ -12,11 +12,13 @@ type DropdownFieldProps = {
 const DropdownField : React.FC<DropdownFieldProps> = ({ selectedValue, options, onChangeHandler}) => {
 
   return (
-    <select value={selectedValue} className='table-dropdown-field' onChange={onChangeHandler}>
-        {
-          options.map((item) => (<option key={item.id} value={item.id}>{item.displayName}</option>))
-        }
-    </select>
+    <div className="table-dropdown-wrapper">
+      <select value={selectedValue} className='table-dropdown-field' onChange={onChangeHandler}>
+          {
+            options.map((item) => (<option key={item.id} value={item.id}>{item.displayName}</option>))
+          }
+      </select>
+    </div>
 
   )
 }

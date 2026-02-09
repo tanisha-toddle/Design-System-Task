@@ -53,11 +53,20 @@
 .table-cell {
     padding: 1rem;
     vertical-align: middle;
+    border: 2px solid cadetblue;
 }
 
 /* Different Field Types */
+.table-editable-text-wrapper{
+  overflow: hidden;
+}
+
 .table-editable-text-field {
   all: inherit;
+}
+
+.table-dropdown-wrapper{
+  overflow: hidden;
 }
 
 .table-dropdown-field {
