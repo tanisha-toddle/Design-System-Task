@@ -1,5 +1,6 @@
 import type { ColumnType } from "../types/components/Table";
 import type { SampleTableData } from "../controllers/TableController/TableController";
+import { gradeComparator } from "../utils/gradeComparator";
 
 const subjectDropdownOptions = [
   { id: "maths", displayName: "Mathematics" },
@@ -80,7 +81,8 @@ export const sampleColumnConfig : ColumnType<SampleTableData>[] = [
         columnName : "Grade",
         fieldType : "dropdown",
         dropdownOptions: gradeDropdownOptions,
-        onEdit : (colKey, updatedValue, row, rowIndex, colIndex) =>  console.log(`Cell updated → Row ${rowIndex ?? ''}, Column ${colIndex ?? ""} (${String(colKey)}) = ${updatedValue}`)
+        onEdit : (colKey, updatedValue, row, rowIndex, colIndex) =>  console.log(`Cell updated → Row ${rowIndex ?? ''}, Column ${colIndex ?? ""} (${String(colKey)}) = ${updatedValue}`),
+        sortComparator : gradeComparator
     }
 ]
 

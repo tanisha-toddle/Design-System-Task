@@ -1,17 +1,24 @@
+import type { SortComparator } from "../types/components/Table";
+
 export function stableSortJSONData<T> ( 
     colKey : keyof T,
     rows : T[],
-    sortOrder : 'asc' | 'desc'
+    sortOrder : 'asc' | 'desc',
+    sortComparator?: SortComparator<T[keyof T]>
 ) : T[] {
 
     return rows.map((row, index) => ({ row, index}))
                .sort((a, b) => {
 
-                const results : number = compareValues(
-                    a.row[colKey] , b.row[colKey], sortOrder
-                )
+                const valueA = a.row[colKey];
+                const valueB = b.row[colKey];
 
-                return results !== 0 ? results : a.index - b.index
+                const results = sortComparator ? 
+                                sortComparator(valueA, valueB, sortOrder) : 
+                                compareValues(valueA, valueB, sortOrder);
+
+                return results !== 0 ? results : a.index - b.index;
+
                })
                .map(({row}) => row);
 }

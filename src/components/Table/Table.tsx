@@ -1,5 +1,6 @@
 import React, { useCallback, useState } from "react";
 import {
+  type SortComparator,
   type SortStateType,
   type TableComponent,
   type TableProps,
@@ -61,11 +62,12 @@ const TableInner = <T extends UniqueIdType>(
 
   const handleSort = useCallback((
     colKey : keyof T,
+    sortComparator?: SortComparator<T[keyof T]>
   ) => {
 
     if(sortState?.columnKey === colKey && sortState?.sortOrder === "asc"){
 
-        setRows(stableSortJSONData(colKey, rows, "desc"));
+        setRows(stableSortJSONData(colKey, rows, "desc", sortComparator));
         setSortState({
           columnKey : colKey,
           sortOrder : "desc"
@@ -73,12 +75,14 @@ const TableInner = <T extends UniqueIdType>(
     } 
     else if (sortState?.columnKey === colKey && sortState?.sortOrder === "desc") {
 
-      setRows(stableSortJSONData(defaultSortOrder.columnKey, rows, defaultSortOrder.sortOrder))
+      const sortComparator = columns.find((item) => item.key === defaultSortOrder.columnKey)?.sortComparator;
+
+      setRows(stableSortJSONData(defaultSortOrder.columnKey, rows, defaultSortOrder.sortOrder, sortComparator))
       setSortState(defaultSortOrder);
     } 
     else {
 
-      setRows(stableSortJSONData(colKey, rows, "asc"));
+      setRows(stableSortJSONData(colKey, rows, "asc", sortComparator));
       setSortState({
           columnKey : colKey,
           sortOrder : "asc"
@@ -86,7 +90,7 @@ const TableInner = <T extends UniqueIdType>(
 
     }
 
-  },[rows, setRows, setSortState, sortState, defaultSortOrder]); 
+  },[rows, setRows, setSortState, sortState, defaultSortOrder, columns]); 
 
   return (
     <>
@@ -128,7 +132,7 @@ const TableInner = <T extends UniqueIdType>(
                 </th>
               }
 
-              {columns.map(({ key, columnName, thElementProps, enableSorting = true }) => {
+              {columns.map(({ key, columnName, thElementProps, enableSorting = true, sortComparator }) => {
                 
                 const {onClick , ...restthElementProps} = thElementProps ?? {};
 
@@ -136,14 +140,14 @@ const TableInner = <T extends UniqueIdType>(
                 <th 
                   key={key as string} 
                   {...restthElementProps} 
-                  onClick={(e) => { onClick?.(e); if(enableSorting) handleSort(key);}}
+                  onClick={(e) => { onClick?.(e); if(enableSorting) handleSort(key, sortComparator);}}
                 >
-                  {columnName}
+                  {columnName} 
                   {
                     enableSorting && sortState.columnKey === key && 
                     (
-                      sortState.sortOrder === "asc" && <div>Up</div> || 
-                      sortState.sortOrder === "desc" && <div>Down</div>
+                      sortState.sortOrder === "asc" && " ↑"|| 
+                      sortState.sortOrder === "desc" && " ↓"
                     )
                   }
                 </th>
@@ -171,6 +175,7 @@ const TableInner = <T extends UniqueIdType>(
                   <td
                     key={`${col.key as string}${index}`}
                     className="table-cell"
+                    title={String(rowItem[col.key])}
                   >
                     <>
                       {/* {col.fieldType === "custom" && (
@@ -235,3 +240,4 @@ const TableInner = <T extends UniqueIdType>(
 const Table = React.forwardRef(TableInner) as unknown as TableComponent;
 
 export default Table;
+ 

@@ -4,7 +4,7 @@ export type BaseColumn<T> = {
     entireColumnClassName?: string;
     thElementProps?: React.ThHTMLAttributes<HTMLTableCellElement>;
     enableSorting?: boolean;
-    sortComparator?: SortComparator<T>;
+    sortComparator?: SortComparator<T[keyof T]>;
 } 
 
 export type UniqueIdType = {
@@ -21,9 +21,9 @@ export type SortStateType<T> = {
     sortOrder : 'asc' | 'desc';
 };
 
-export type SortComparator<T> = (
-  a: T,
-  b: T,
+export type SortComparator<V> = (
+  a: V,
+  b: V,
   direction: "asc" | "desc"
 ) => number;
 
