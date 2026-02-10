@@ -14,4 +14,6 @@ export interface DropdownProps {
   handleCloseDropdown: () => void;
   dropdownMenuPosition?: DropdownMenuPositionType;
   offset?: number;
+  usePortal?: boolean;
+  portalRoot?: HTMLElement;
 }

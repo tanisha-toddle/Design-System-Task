@@ -2,6 +2,7 @@ import React, {
   useCallback,
   useEffect,
   useEffectEvent,
+  useMemo,
   useRef,
   useState,
 } from "react";
@@ -27,8 +28,9 @@ const Dropdown: React.FC<DropdownProps> = ({
   handleTrigger,
   dropdownMenuPosition = "bottom",
   offset = 2,
+  usePortal = true,
+  portalRoot: portalRootElement,
 }) => {
-  
   const dropdownContainerRef = useRef<HTMLDivElement | null>(null);
   const [coordinates, setCoordinates] = useState<CoordinatesType>({
     top: 0,
@@ -37,7 +39,10 @@ const Dropdown: React.FC<DropdownProps> = ({
     right: 0,
     width: 0,
   });
-  const portalRoot = document.getElementById("portal-root");
+
+  const portalRoot = useMemo(() => {
+    return portalRootElement ?? document.getElementById("portal-root");
+  }, [portalRootElement]);
 
   const handleCoordinates = useEffectEvent(() => {
     const rect = dropdownContainerRef.current?.getBoundingClientRect();
@@ -94,25 +99,29 @@ const Dropdown: React.FC<DropdownProps> = ({
     tabIndex: trigger.props.tabIndex ?? 0,
   });
 
+  const dropdownMenu = useMemo(() => {
+    return (
+      <div
+        className={`dropdown-chidlren`}
+        style={dynamicDropdownStyles(coordinates, dropdownMenuPosition, offset)}
+      >
+        {children}
+      </div>
+    );
+  }, [coordinates, dropdownMenuPosition, offset, children]);
+
   return (
     <ClickAwayEventListener onClickAway={handleCloseDropdown}>
       {/* This node can be a button / anchor tag / icon / show the selected value by user */}
-      
+
       <div className="dropdown-container" ref={dropdownContainerRef}>
-        
         {clonedTrigger}
 
         {isDropdownOpen &&
-          portalRoot &&
-          createPortal(
-            <div className={`dropdown-chidlren`} style={dynamicDropdownStyles(coordinates, dropdownMenuPosition, offset)}>
-              {children}
-            </div>,
-            portalRoot,
-          )}
-
+          (usePortal && portalRoot
+            ? createPortal(dropdownMenu, portalRoot)
+            : dropdownMenu)}
       </div>
-      
     </ClickAwayEventListener>
   );
 };
