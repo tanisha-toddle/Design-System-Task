@@ -5,7 +5,7 @@ import type { DropdownProps } from "../../types/components/Dropdown";
 
 const Dropdown : React.FC<DropdownProps> =
   (
-    { trigger, children, isDropdownOpen, handleCloseDropdown, handleTrigger },
+    { trigger, children, isDropdownOpen, handleCloseDropdown, handleTrigger, dropdownMenuPosition = "bottom" },
   ) => {
 
 
@@ -50,7 +50,7 @@ const Dropdown : React.FC<DropdownProps> =
 
         {clonedTrigger}
 
-        {isDropdownOpen && <div className="dropdown-chidlren">{children}</div>}
+        {isDropdownOpen && <div className={`dropdown-chidlren ${dropdownMenuPosition}`}>{children}</div>}
 
       </ClickAwayEventListener>
     );

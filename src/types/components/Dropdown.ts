@@ -10,4 +10,5 @@ export interface DropdownProps {
   isDropdownOpen: boolean;
   handleTrigger: () => void;
   handleCloseDropdown: () => void;
+  dropdownMenuPosition?: "top" | "left" | "right" | "bottom";
 }
