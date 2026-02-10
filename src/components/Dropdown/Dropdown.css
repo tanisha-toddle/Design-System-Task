@@ -5,30 +5,6 @@
 }
 
 .dropdown-chidlren {
-    position: absolute;
     width: 100%;
-    min-width: fit-content;
     z-index: 10;
 }
-
-/* Position of dropdown menu around trigger */
-
-.left {
-    top: 0%;
-    right: calc(100%);
-}
-
-.right {
-    top: 0%;
-    left: calc(100%);
-}
-
-.top {
-    bottom: 100%;
-}
-
-.bottom {
-    top: 100%;
-}
-
-
