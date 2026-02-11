@@ -19,9 +19,9 @@ const ButtonController: React.FC<ControllerProps> = ({ showControls }) => {
     });
 
     return (
-        <div className='button-controller-wrapper'>
+        <div className='controller-wrapper'>
 
-            <div className='button-wrappper'>
+            <div className='component-wrapper'>
                 <Button
                     {...buttonProps}
                 />

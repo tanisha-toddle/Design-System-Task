@@ -6,7 +6,7 @@ import './StoryBookLayout.css';
 import DropdownController from '../../controllers/DropdownController/DropdownController';
 import DropdownMenuItemController from '../../controllers/DrodownMenuItem/DropdownMenuItemController';
 import TableController from '../../controllers/TableController/TableController';
-
+import '../../controllers/controller.css'
 
 const StorybookLayout = () => {
 
