@@ -1,6 +1,13 @@
-import React, { useCallback, useEffect, useEffectEvent, useRef, useState } from "react";
+import React, {
+  useCallback,
+  useEffect,
+  useEffectEvent,
+  useRef,
+  useState,
+} from "react";
 import type { DropdownProps } from "../../types/components/Dropdown";
 import type { CoordinatesType } from "./Dropdown";
+import { getNearestScrollableParent } from "./scrollfunction";
 
 type UseDropdownProps = {
   trigger: DropdownProps["trigger"];
@@ -10,8 +17,13 @@ type UseDropdownProps = {
   portalRoot?: HTMLElement;
 };
 
-const useDropdown = ({ trigger, isDropdownOpen, handleTrigger, handleCloseDropdown, portalRoot } : UseDropdownProps) => {
-
+const useDropdown = ({
+  trigger,
+  isDropdownOpen,
+  handleTrigger,
+  handleCloseDropdown,
+  portalRoot,
+}: UseDropdownProps) => {
   const dropdownContainerRef = useRef<HTMLDivElement | null>(null);
 
   const [coordinates, setCoordinates] = useState<CoordinatesType>({
@@ -22,25 +34,25 @@ const useDropdown = ({ trigger, isDropdownOpen, handleTrigger, handleCloseDropdo
     width: 0,
   });
 
-  const [ portalRootElement, setPortalRootElement ] = useState<HTMLElement | null>(null);
+  const [portalRootElement, setPortalRootElement] =
+    useState<HTMLElement | null>(null);
 
-  const handlePortalRootElement = useEffectEvent((portalRoot : HTMLElement | undefined) => {
-      if(portalRoot){
-      setPortalRootElement(portalRoot);
-    }
+  const handlePortalRootElement = useEffectEvent(
+    (portalRoot: HTMLElement | undefined) => {
+      if (portalRoot) {
+        setPortalRootElement(portalRoot);
+      }
 
-    if (typeof window !== "undefined") {
-      const el = document.getElementById("portal-root");
-      setPortalRootElement(el);
-    }
-  })
+      if (typeof window !== "undefined") {
+        const el = document.getElementById("portal-root");
+        setPortalRootElement(el);
+      }
+    },
+  );
 
   useEffect(() => {
-
     handlePortalRootElement(portalRoot);
-
-  },[portalRoot])
-
+  }, [portalRoot]);
 
   const handleCoordinates = useEffectEvent(() => {
     const rect = dropdownContainerRef.current?.getBoundingClientRect();
@@ -59,7 +71,6 @@ const useDropdown = ({ trigger, isDropdownOpen, handleTrigger, handleCloseDropdo
       handleCoordinates();
     }
   }, [isDropdownOpen]);
-
 
   const handleKeyDown = useCallback(
     (e: React.KeyboardEvent<Element>) => {
@@ -87,14 +98,38 @@ const useDropdown = ({ trigger, isDropdownOpen, handleTrigger, handleCloseDropdo
 
     tabIndex: trigger.props.tabIndex ?? 0,
   });
-  
+
+  // Scroll and Resize 
+  useEffect(() => {
+    if (!isDropdownOpen) return;
+
+    let timeoutId: ReturnType<typeof setTimeout>;
+
+    const handleRecalculate = () => {
+      clearTimeout(timeoutId);
+      timeoutId = setTimeout(() => handleCoordinates(), 150);
+    }
+
+    const trigger = dropdownContainerRef.current;
+    if (!trigger) return;
+    const parent = getNearestScrollableParent(trigger);
+
+    parent.addEventListener("scroll", handleRecalculate);
+    window.addEventListener("resize", handleRecalculate);
+
+    return () => {
+      clearTimeout(timeoutId);
+      parent.removeEventListener("scroll", handleRecalculate);
+      window.removeEventListener("resize", handleRecalculate);
+    };
+  }, [isDropdownOpen]);
 
   return {
     dropdownContainerRef,
     coordinates,
     portalRootElement,
-    clonedTrigger
-  }
+    clonedTrigger,
+  };
 };
 
 export default useDropdown;
