@@ -1,6 +1,7 @@
 /* Trigger */
 .dropdown-trigger-button {
   all: unset;
+  display: block;
   cursor: pointer;
   padding: 0.5rem 0.75rem;
   border-radius: 4px;
@@ -24,3 +25,11 @@
 
 }
 
+
+.dropdown-controller-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+    margin: 1rem 0;
+}
