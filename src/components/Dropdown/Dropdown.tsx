@@ -24,7 +24,7 @@ const Dropdown: React.FC<DropdownProps> = ({
   handleTrigger,
   dropdownMenuPosition = "bottom",
   offset = 2,
-  usePortal = true,
+  usePortal = false,
   portalRoot,
 }) => {
   

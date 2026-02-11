@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useRef, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import Dropdown from "../../components/Dropdown/Dropdown";
 import "./DropdownController.css";
 import { dropdownMenuItems } from "./DropdownMenuItemsConfig";
@@ -28,7 +28,7 @@ const DropdownController: React.FC<ControllerProps> = ({ showControls }) => {
       isDropdownOpen: false,
       dropdownMenuPosition: "bottom",
       offset: 2,
-      usePortal: true,
+      usePortal: false,
       portalRoot: "portal-root",
     },
   );
@@ -63,11 +63,9 @@ const DropdownController: React.FC<ControllerProps> = ({ showControls }) => {
       }
   },[]);
 
-  const ref = useRef<HTMLElement | null>(null);
-
 
   return (
-    <div ref={ref as React.RefObject<HTMLDivElement | null>}>
+    <div>
       
       {selectedItem}
 
@@ -122,6 +120,10 @@ const DropdownController: React.FC<ControllerProps> = ({ showControls }) => {
       </div>
 
       {showControls && <DropdownControllers componentProps={componentProps} setComponentProps={setComponentProps}/>}
+      </div>
+
+      <div>
+        Lorem ipsum dolor sit, amet consectetur adipisicing elit. A doloremque asperiores molestias distinctio tempora explicabo ullam officia rerum! Officia aspernatur voluptate dolorem exercitationem aut, consequatur repellendus ea hic. Earum eius exercitationem ducimus vel veniam velit, aliquam nulla sequi omnis, nesciunt ut? Laboriosam necessitatibus eaque quibusdam sed earum placeat asperiores maxime dicta minus. Consequatur, quam illum sint tempore expedita est harum quasi totam alias assumenda necessitatibus nemo quod eius cum porro voluptate sunt ullam fugiat in soluta, modi sapiente et qui earum! Corrupti atque molestiae est ratione doloribus tempore accusamus consequuntur rem tempora iusto? Aut perferendis facere quibusdam obcaecati amet? Voluptate deleniti quidem aspernatur obcaecati nostrum harum, maxime eum nesciunt esse at, iure ut. Ut aspernatur nobis accusamus deserunt, recusandae ducimus atque eum necessitatibus sed unde vero ratione ex porro praesentium sint reiciendis provident. Sit magnam velit delectus. Nam, praesentium sit. Aliquid magnam iste explicabo adipisci excepturi unde, nemo temporibus ipsa quaerat minima culpa soluta illo voluptatibus recusandae, animi consequatur quam inventore iure quia laudantium ipsam esse? Fugiat iste assumenda modi cupiditate rerum, qui illo quisquam ratione, quaerat ducimus recusandae quia numquam. A, quos quia. Minima, ut modi. Ex sit adipisci temporibus sapiente soluta officiis id quae non suscipit. Itaque reiciendis in, beatae quo dolorum sapiente soluta perspiciatis, dolorem dolores impedit repudiandae pariatur possimus. Distinctio exercitationem facere animi eius quos deleniti soluta error corrupti, temporibus omnis consequatur rem. Perferendis rerum commodi, molestiae expedita ipsum nesciunt non temporibus earum tempora cumque voluptatibus odio itaque doloribus possimus tenetur exercitationem, ipsam labore! In obcaecati eveniet recusandae soluta nemo est dolores sequi doloribus ipsam laborum labore, rem amet ducimus placeat! Quod eligendi deserunt repellat aperiam dolorem? Veritatis deserunt tempore ipsa eligendi officia repellat. Nobis nostrum doloremque animi, ipsa labore nisi repellat dolores molestias ab quas quo ea eligendi optio adipisci doloribus illo libero impedit incidunt. Necessitatibus repudiandae ipsam eum nobis animi eveniet esse! Fugit amet repellendus enim accusantium harum praesentium, rerum libero fugiat cumque molestiae, distinctio ut consequuntur facilis nobis molestias nisi quam. Nisi, incidunt debitis. Assumenda asperiores quia beatae dolor repellendus minima debitis eveniet earum qui a. Officiis saepe commodi eius repudiandae nostrum nemo ipsa, repellendus obcaecati necessitatibus quia unde labore ut illum maxime pariatur ducimus enim vitae et debitis dolor recusandae est numquam sint quo! Quos incidunt deserunt pariatur beatae a minus fugit fugiat veniam rem consectetur sapiente, cum consequuntur, corporis id distinctio ullam esse, repudiandae rerum. Inventore saepe quae animi et repudiandae voluptatum accusantium magnam dignissimos minus repellat suscipit, recusandae optio, corporis dolore ad, dolores assumenda omnis aliquam quos? Voluptates, tempore, voluptate vel rerum maiores reprehenderit odit officiis repellendus alias in sapiente. Molestias, iste dolore facere minus, praesentium reprehenderit aliquam, consequuntur blanditiis doloremque reiciendis tenetur delectus ullam natus modi doloribus quos. Quas tempore, optio tempora blanditiis non labore! Qui libero ipsam molestias minima, neque voluptatum quibusdam beatae laudantium esse, illo molestiae eos quod commodi nihil! Soluta deleniti cumque nam officiis reiciendis fugiat voluptas suscipit dolores eos sunt ea ducimus inventore quisquam doloribus unde, laboriosam doloremque optio dolorum veritatis ratione placeat cum tempora?
       </div>
       
      

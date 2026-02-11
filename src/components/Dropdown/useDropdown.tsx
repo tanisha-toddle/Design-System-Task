@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useEffectEvent, useMemo, useRef, useState } from "react";
+import React, { useCallback, useEffect, useEffectEvent, useRef, useState } from "react";
 import type { DropdownProps } from "../../types/components/Dropdown";
 import type { CoordinatesType } from "./Dropdown";
 
@@ -22,9 +22,25 @@ const useDropdown = ({ trigger, isDropdownOpen, handleTrigger, handleCloseDropdo
     width: 0,
   });
 
-  const portalRootElement = useMemo(() => {
-    return portalRoot ?? document.getElementById("portal-root");
-  }, [portalRoot]);
+  const [ portalRootElement, setPortalRootElement ] = useState<HTMLElement | null>(null);
+
+  const handlePortalRootElement = useEffectEvent((portalRoot : HTMLElement | undefined) => {
+      if(portalRoot){
+      setPortalRootElement(portalRoot);
+    }
+
+    if (typeof window !== "undefined") {
+      const el = document.getElementById("portal-root");
+      setPortalRootElement(el);
+    }
+  })
+
+  useEffect(() => {
+
+    handlePortalRootElement(portalRoot);
+
+  },[portalRoot])
+
 
   const handleCoordinates = useEffectEvent(() => {
     const rect = dropdownContainerRef.current?.getBoundingClientRect();
@@ -44,15 +60,6 @@ const useDropdown = ({ trigger, isDropdownOpen, handleTrigger, handleCloseDropdo
     }
   }, [isDropdownOpen]);
 
-  // useEffect(() => {
-  //     window.addEventListener("scroll", () => console.log("Scrolling"));
-  //     window.addEventListener("resize", () => console.log("Resized"));
-
-  //     return () => {
-  //       window.removeEventListener("scroll", () => console.log("Scrolling"));
-  //       window.removeEventListener("resize", () => console.log("Resized"));
-  //     }
-  // },[])
 
   const handleKeyDown = useCallback(
     (e: React.KeyboardEvent<Element>) => {

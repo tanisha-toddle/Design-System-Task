@@ -6,7 +6,7 @@ export const dynamicDropdownStyles = (
   dropdownMenuPosition: DropdownMenuPositionType,
   offset: number,
 ): React.CSSProperties => ({
-  position: "absolute",
+  position: "fixed",
   minWidth: coordinates.width,
   maxWidth: "fit-content",
 
