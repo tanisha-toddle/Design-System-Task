@@ -43,7 +43,8 @@
 
 /* Labels */
 .controller-input-container label,
-.controller-checkbox-container label {
+.controller-checkbox-container label,
+.controller-textarea label {
     font-size: 0.875rem;
     font-weight: 500;
     color: var(--color-gray-700);
@@ -60,9 +61,10 @@
     align-items: center;
 }
 
-/* Text input & select */
+/* Text input & select & Text area */
 .controller-input-container input[type="text"],
-.controller-input-container select {
+.controller-input-container select,
+.controller-textarea textarea {
     flex: 1;
     padding: 6px 8px;
     font-size: 0.875rem;
@@ -72,7 +74,8 @@
 }
 
 .controller-input-container input[type="text"]:focus,
-.controller-input-container select:focus {
+.controller-input-container select:focus,
+.controller-textarea textarea:focus {
     border-color: var(--color-gray-800);
 }
 
@@ -93,4 +96,11 @@
 .controller-input-container button:hover {
     background-color: var(--color-gray-150);
     border-color: var(--color-gray-400);
+}
+
+/* Text Area */ 
+.controller-textarea {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
 }
