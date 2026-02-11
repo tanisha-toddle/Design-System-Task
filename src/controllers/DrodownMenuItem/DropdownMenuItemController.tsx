@@ -18,7 +18,7 @@ const DropdownMenuItemController : React.FC<ControllerProps> = ({
     })
 
   return (
-    <div className='controller-wrapper'>
+    <div className='dropdown-menu-controller-wrapper'>
 
         <div className='component-wrapper'>
         <DropdownMenuItem

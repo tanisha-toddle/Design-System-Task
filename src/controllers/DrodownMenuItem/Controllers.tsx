@@ -37,7 +37,8 @@ const DropdownMenuItemControllers : React.FC<ControllersProps<DropdownMenuItemTy
 
 
   return (
-    <div className='controller-container'>
+    <div className='controller-container dropdown-menu-controller'>
+
         <div className='controller-heading'>Controllers</div>
 
         <div className='controller-input-container'>
@@ -62,12 +63,12 @@ const DropdownMenuItemControllers : React.FC<ControllersProps<DropdownMenuItemTy
         </div>
 
         <div className='controller-checkbox-container'>
-            <input type='checkbox' name='isActive' id='isActive' checked={componentProps.isActive} onClick={() => handleToggleState("isActive")} /> 
+            <input type='checkbox' name='isActive' id='isActive' checked={componentProps.isActive} onChange={() => handleToggleState("isActive")} /> 
             <label htmlFor='isActive'>isActive</label>
         </div>
 
         <div className='controller-checkbox-container'>
-             <input type='checkbox' name='isDisabled' id='isDisabled' checked={componentProps.isDisabled} onClick={() => handleToggleState("isDisabled")} /> 
+             <input type='checkbox' name='isDisabled' id='isDisabled' checked={componentProps.isDisabled} onChange={() => handleToggleState("isDisabled")} /> 
             <label htmlFor='isDisabled'>isDisabled</label>
         </div>
     </div>
