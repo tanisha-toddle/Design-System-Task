@@ -28,20 +28,21 @@ const Dropdown: React.FC<DropdownProps> = ({
   portalRoot,
 }) => {
   
-  const {dropdownContainerRef, coordinates, portalRootElement, clonedTrigger } = useDropdown({
-    trigger, isDropdownOpen, handleCloseDropdown, handleTrigger, portalRoot
+  const {dropdownContainerRef, dropdownMenuRef, coordinates, portalRootElement, clonedTrigger, computedPosition } = useDropdown({
+    trigger, isDropdownOpen, handleCloseDropdown, handleTrigger, portalRoot, dropdownMenuPosition
   });
 
   const dropdownMenu = useMemo(() => {
     return (
       <div
+        ref={dropdownMenuRef}
         className={`dropdown-chidlren`}
-        style={dynamicDropdownStyles(coordinates, dropdownMenuPosition, offset)}
+        style={dynamicDropdownStyles(coordinates, computedPosition, offset)}
       >
         {children}
       </div>
     );
-  }, [coordinates, dropdownMenuPosition, offset, children]);
+  }, [coordinates, computedPosition, offset, children, dropdownMenuRef]);
 
   return (
     <ClickAwayEventListener onClickAway={handleCloseDropdown}>

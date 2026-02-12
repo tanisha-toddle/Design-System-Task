@@ -2,12 +2,16 @@ import React, {
   useCallback,
   useEffect,
   useEffectEvent,
+  useLayoutEffect,
   useRef,
   useState,
 } from "react";
-import type { DropdownProps } from "../../types/components/Dropdown";
+import type {
+  DropdownMenuPositionType,
+  DropdownProps,
+} from "../../types/components/Dropdown";
 import type { CoordinatesType } from "./Dropdown";
-import { getNearestScrollableParent } from "./scrollfunction";
+import { getNearestScrollableParent } from "../../utils/getNearestScrollableParent";
 
 type UseDropdownProps = {
   trigger: DropdownProps["trigger"];
@@ -15,6 +19,7 @@ type UseDropdownProps = {
   handleTrigger: () => void;
   handleCloseDropdown: () => void;
   portalRoot?: HTMLElement;
+  dropdownMenuPosition: DropdownMenuPositionType;
 };
 
 const useDropdown = ({
@@ -23,8 +28,10 @@ const useDropdown = ({
   handleTrigger,
   handleCloseDropdown,
   portalRoot,
+  dropdownMenuPosition,
 }: UseDropdownProps) => {
   const dropdownContainerRef = useRef<HTMLDivElement | null>(null);
+  const dropdownMenuRef = useRef<HTMLDivElement | null>(null);
 
   const [coordinates, setCoordinates] = useState<CoordinatesType>({
     top: 0,
@@ -33,6 +40,9 @@ const useDropdown = ({
     right: 0,
     width: 0,
   });
+
+  const [computedPosition, setComputedPosition] =
+    useState(dropdownMenuPosition);
 
   const [portalRootElement, setPortalRootElement] =
     useState<HTMLElement | null>(null);
@@ -99,7 +109,7 @@ const useDropdown = ({
     tabIndex: trigger.props.tabIndex ?? 0,
   });
 
-  // Scroll and Resize 
+  // Scroll and Resize
   useEffect(() => {
     if (!isDropdownOpen) return;
 
@@ -108,7 +118,7 @@ const useDropdown = ({
     const handleRecalculate = () => {
       clearTimeout(timeoutId);
       timeoutId = setTimeout(() => handleCoordinates(), 150);
-    }
+    };
 
     const trigger = dropdownContainerRef.current;
     if (!trigger) return;
@@ -124,11 +134,77 @@ const useDropdown = ({
     };
   }, [isDropdownOpen]);
 
+  const autoFlipDropdown = useEffectEvent((isDropdownOpen : boolean, dropdownMenuPosition: DropdownMenuPositionType) => {
+      
+    if (!isDropdownOpen) return;
+
+      const triggerEl = dropdownContainerRef.current;
+      const dropdownMenuEl = dropdownMenuRef.current;
+
+      if (!triggerEl || !dropdownMenuEl) return;
+
+      const triggerRect = triggerEl.getBoundingClientRect();
+      const dropdownMenuRect = dropdownMenuEl.getBoundingClientRect();
+      const vh = window.innerHeight;
+      const vw = window.innerWidth;
+
+      const spaceBelow = vh - triggerRect.bottom;
+      const spaceAbove = triggerRect.top;
+      const spaceLeft = triggerRect.left;
+      const spaceRight = vw - triggerRect.right;
+
+      const dropdownMenuHeight = dropdownMenuRect.height;
+      const dropdownMenuWidth = dropdownMenuRect.width;
+
+      let finalPosition = dropdownMenuPosition;
+
+      switch (dropdownMenuPosition) {
+        case "bottom":
+          if (
+            spaceBelow < dropdownMenuHeight &&
+            spaceAbove > dropdownMenuHeight
+          ) {
+            finalPosition = "top";
+          }
+          break;
+
+        case "top":
+          if (
+            spaceAbove < dropdownMenuHeight &&
+            spaceBelow > dropdownMenuHeight
+          ) {
+            finalPosition = "bottom";
+          }
+          break;
+
+        case "left":
+          if (spaceLeft < dropdownMenuWidth && spaceRight > dropdownMenuWidth) {
+            finalPosition = "right";
+          }
+          break;
+
+        case "right":
+          if (spaceRight < dropdownMenuWidth && spaceLeft > dropdownMenuWidth) {
+            finalPosition = "left";
+          }
+          break;
+      }
+      setComputedPosition(finalPosition);
+    },
+  );
+
+  useLayoutEffect(() => {
+    autoFlipDropdown(isDropdownOpen, dropdownMenuPosition);
+  }, [isDropdownOpen, dropdownMenuPosition, coordinates]);
+
+
   return {
     dropdownContainerRef,
+    dropdownMenuRef,
     coordinates,
     portalRootElement,
     clonedTrigger,
+    computedPosition,
   };
 };
 
