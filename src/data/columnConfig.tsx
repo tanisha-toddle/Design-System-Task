@@ -60,9 +60,8 @@ export const sampleColumnConfig : ColumnType<SampleTableData>[] = [
     {
         key : "email",
         columnName : "Email",
-        renderCell: (value) => <a href={`mailto:${value}`}>{value}</a>,
         entireColumnClassName: "email-field",
-        fieldType : "custom"
+        fieldType : "readonly"
     },
     {
         key : "contact",
