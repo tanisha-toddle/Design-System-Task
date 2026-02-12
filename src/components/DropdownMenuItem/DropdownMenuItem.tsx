@@ -10,7 +10,7 @@ const DropdownMenuItem = React.forwardRef<HTMLLIElement, DropdownMenuItemType>((
     endIcon, 
     isActive = false, 
     isDisabled = false,
-    subMenu,
+    // subMenu,
     className = "",
     onClick,
     ...props
