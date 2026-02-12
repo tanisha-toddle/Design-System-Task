@@ -15,7 +15,6 @@ export type DropdownControllerProps = {
   dropdownMenuPosition: DropdownMenuPositionType;
   offset: number;
   usePortal: boolean;
-  portalRoot: "container" | "portal-root";
 };
 
 const DropdownController: React.FC<ControllerProps> = ({ showControls }) => {
@@ -28,8 +27,7 @@ const DropdownController: React.FC<ControllerProps> = ({ showControls }) => {
       isDropdownOpen: false,
       dropdownMenuPosition: "bottom",
       offset: 2,
-      usePortal: false,
-      portalRoot: "portal-root",
+      usePortal: false
     },
   );
 

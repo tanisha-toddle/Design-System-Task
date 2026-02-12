@@ -181,7 +181,7 @@ const DropdownControllers: React.FC<
         <label htmlFor="usePortal">usePortal</label>
       </div>
 
-      <div className="controller-radio-button-container">
+      {/* <div className="controller-radio-button-container">
         <label htmlFor="portalRoot" className="controller-label">
           Portal Root :{" "}
         </label>
@@ -219,7 +219,7 @@ const DropdownControllers: React.FC<
             <label htmlFor="portalRoot-container">Div</label>
           </div>
         </div>
-      </div>
+      </div> */}
 
       <p className="controller-info-text">
         Some Dropdown props are intentionally not exposed in this controller.
