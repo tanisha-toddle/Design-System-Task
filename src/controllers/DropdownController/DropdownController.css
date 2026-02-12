@@ -1,0 +1,28 @@
+/* Trigger */
+.dropdown-trigger-button {
+  all: unset;
+  cursor: pointer;
+  padding: 0.5rem 0.75rem;
+  border-radius: 4px;
+
+  background-color: var(--color-gray-white);
+  color: var(--color-gray-800);
+  border: 1px solid var(--color-gray-800);
+}
+
+.dropdown-trigger-button:hover{
+  background-color: var(--color-gray-100);
+}
+
+/* Menu */
+.dropdown-menu{
+  list-style: none;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-gray-200);
+  border-radius: 4px;
+
+  padding: 0.25rem 0;
+  margin: 0.25rem 0 0;
+
+}
+

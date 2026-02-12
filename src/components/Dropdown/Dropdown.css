@@ -1,0 +1,12 @@
+.dropdown-container {
+    width: fit-content;
+    cursor: pointer;
+    position: relative;
+}
+
+.dropdown-chidlren {
+    position: absolute;
+    width: 100%;
+    min-width: fit-content;
+    z-index: 10;
+}
