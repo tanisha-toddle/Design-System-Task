@@ -1,0 +1,13 @@
+
+/* Controller container */
+.dropdown-menu-controller {
+    width: 400px;
+}
+
+
+.dropdown-menu-controller-wrapper {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    justify-items: center;
+    min-height: 40vh;
+}

@@ -1,0 +1,43 @@
+.table-controller-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-height: 50vh;
+    width: 100%;
+    overflow: hidden;
+}
+
+.table-component-wrapper {
+    width: 100%;
+    flex: 1;
+
+}
+
+/* Dark Theme */
+
+.table-head .dark {
+    background-color: #4f3b34;
+}
+
+.dark {
+  background-color: #60453c; /* dark cocoa */
+  color: #f5eee9;
+}
+
+.dark a {
+    all: unset;
+}
+
+.table-body .dark:hover {
+  background-color: #896051;
+  color: #ffffff;
+}
+
+
+.error-text{
+    color: var(--color-red-400);
+}
+
+.table {
+    text-align: center;
+}

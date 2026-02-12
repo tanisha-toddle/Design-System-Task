@@ -3,12 +3,9 @@ import type { ButtonProps } from '../../types/components/Button';
 import './ButtonController.css'
 import Button from '../../components/Button/Button';
 import Controllers from './Controllers';
+import type { ControllerProps } from '../../types/components/Controllers';
 
-type ButtonControllerProps = {
-    showControls: boolean
-}
-
-const ButtonController: React.FC<ButtonControllerProps> = ({ showControls }) => {
+const ButtonController: React.FC<ControllerProps> = ({ showControls }) => {
 
     const [buttonProps, setButtonProps] = useState<ButtonProps>({
         label: "Button Text",
@@ -22,9 +19,9 @@ const ButtonController: React.FC<ButtonControllerProps> = ({ showControls }) => 
     });
 
     return (
-        <div className='button-controller-wrapper'>
+        <div className='controller-wrapper'>
 
-            <div className='button-wrappper'>
+            <div className='component-wrapper'>
                 <Button
                     {...buttonProps}
                 />
@@ -33,8 +30,8 @@ const ButtonController: React.FC<ButtonControllerProps> = ({ showControls }) => 
                 showControls &&
 
                 <Controllers
-                    buttonProps={buttonProps}
-                    setButtonProps={setButtonProps}
+                    componentProps={buttonProps}
+                    setComponentProps={setButtonProps}
                 />
 
             }

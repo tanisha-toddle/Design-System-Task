@@ -3,7 +3,10 @@ import ButtonController from '../../controllers/ButtonController/ButtonControlle
 import Button from '../Button/Button';
 import Sidebar from '../Sidebar/Sidebar';
 import './StoryBookLayout.css';
-
+import DropdownController from '../../controllers/DropdownController/DropdownController';
+import DropdownMenuItemController from '../../controllers/DrodownMenuItem/DropdownMenuItemController';
+import TableController from '../../controllers/TableController/TableController';
+import '../../controllers/controller.css'
 
 const StorybookLayout = () => {
 
@@ -23,7 +26,17 @@ const StorybookLayout = () => {
         {
             id: "dropdown",
             displayName: "Dropdown",
-            component: <div> I am a dropdown !</div>
+            component:  <DropdownController showControls={showControls}/>
+        },
+        {
+            id : "dropdownMenuItem",
+            displayName : "Dropdown Menu Item",
+            component : <DropdownMenuItemController showControls={showControls}  />
+        },
+        {
+            id : "table",
+            displayName : "Table",
+            component : <TableController showControls={showControls} />
         }
     ]
 
